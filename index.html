@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherPro</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="top-bar">
+            <div class="top-bar-logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="14" cy="13" r="7" fill="#fbbf24"/>
+                        <path d="M6 22c0-3.314 2.686-6 6-6h10c2.761 0 5 2.239 5 5s-2.239 5-5 5H9c-1.657 0-3-1.343-3-3z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.5"/>
+                        <path d="M2 24c0-2.209 1.791-4 4-4h7c1.657 0 3 1.343 3 3s-1.343 3-3 3H5c-1.657 0-3-1.343-3-2z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.5"/>
+                        <line x1="10" y1="28" x2="9" y2="31" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="14" y1="28" x2="13" y2="31" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="18" y1="27" x2="17" y2="30" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1 class="logo-text">Weather<span>Pro</span></h1>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item active" data-target="view-1">
+                    <span class="nav-label">Dashboard (Temp)</span>
+                </li>
+                <li class="nav-item" data-target="view-2">
+                    <span class="nav-label">Rain Analysis</span>
+                </li>
+                <li class="nav-item" data-target="view-3">
+                    <span class="nav-label">Wind Metrics</span>
+                </li>
+            </ul>
+
+            <div class="top-bar-right">
+                <div class="date-badge" id="current-date-badge">Loading date...</div>
+                <div class="user-info">
+                    <div class="avatar">MG</div>
+                    <div class="user-details">
+                        <span class="name">mehrab gholamsamani</span>
+                        <span class="email">mehrab.gholamsamani@tuni.fi</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="views-container">
+
+                <section id="view-1" class="view-section active">
+                    <div class="controls-bar" id="v1-controls">
+                        <div class="control-group">
+                            <label>Measurement</label>
+                            <select id="v1-measure-select">
+                                <option value="temperature_2m">Temperature (°C)</option>
+                                <option value="rain">Rain (mm)</option>
+                                <option value="wind_speed_10m">Wind Speed (km/h)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Start Date</label>
+                            <input type="date" id="v1-start-date">
+                        </div>
+                        <div class="control-group">
+                            <label>End Date</label>
+                            <input type="date" id="v1-end-date">
+                        </div>
+                        <button class="btn-primary" id="v1-update-btn">Update</button>
+                    </div>
+
+                    <div class="dashboard-grid no-stats">
+                        <div class="glass-panel main-chart-panel" id="v1-chart-container">
+                            <h3>Trend Visualization</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="view1Chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="glass-panel data-table-panel full-width">
+                            <h3>Latest Readings (Last 20 hours)</h3>
+                            <div class="table-responsive">
+                                <table id="view1-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date & Time</th>
+                                            <th>Temperature (°C)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-2" class="view-section">
+                    <div class="controls-bar">
+                        <div class="control-group">
+                            <label>Timespan</label>
+                            <select class="timespan-select" data-view="view-2">
+                                <option value="24h">Last 24 Hours</option>
+                                <option value="48h">Last 48 Hours</option>
+                                <option value="72h">Last 72 Hours</option>
+                                <option value="1w" selected>Last 1 Week</option>
+                                <option value="1m">Last 1 Month</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid" id="v2-stats"></div>
+
+                    <div class="dashboard-grid">
+                        <div class="glass-panel main-chart-panel">
+                            <h3>Rainfall Trend</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="view2Chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="glass-panel data-table-panel">
+                            <h3>Rain Readings</h3>
+                            <div class="table-responsive">
+                                <table id="view2-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date & Time</th>
+                                            <th>Rain (mm)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-3" class="view-section">
+                    <div class="controls-bar">
+                        <div class="control-group">
+                            <label>Timespan</label>
+                            <select class="timespan-select" data-view="view-3">
+                                <option value="24h">Last 24 Hours</option>
+                                <option value="48h">Last 48 Hours</option>
+                                <option value="72h">Last 72 Hours</option>
+                                <option value="1w" selected>Last 1 Week</option>
+                                <option value="1m">Last 1 Month</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid" id="v3-stats"></div>
+
+                    <div class="dashboard-grid">
+                        <div class="glass-panel main-chart-panel">
+                            <h3>Wind Speed Trend</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="view3Chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="glass-panel data-table-panel">
+                            <h3>Wind Speed Readings</h3>
+                            <div class="table-responsive">
+                                <table id="view3-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date & Time</th>
+                                            <th>Wind Speed (km/h)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="./statistics.js"></script>
+    <script src="./script.js"></script>
+</body>
+
+</html>
